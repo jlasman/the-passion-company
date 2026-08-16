@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Passion Company</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1b19;
+      --muted: #6b6860;
+      --line: #d9d5cb;
+      --card: #fffcf7;
+      --soft: #ebe4d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .chrome {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+    }
+    .chrome .mark {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 56px 22px 96px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 500;
+      margin: 0 0 28px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      font-size: 18px;
+      margin: 0 0 1.15em;
+    }
+    .quiet {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .door {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .door h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+    .door .name {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    label {
+      display: block;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #fafaf7;
+      color: var(--ink);
+    }
+    button {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    .note {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <div class="mark">The Passion Company</div>
+  </div>
+  <div class="shell">
+    <h1>The Passion Company</h1>
+
+    <p class="quiet">Someone just told you this is a utility for clean passion. This page is the longer answer.</p>
+
+    <p>There is a kind of energy that shows up when you are actually in something. Not performing it. Not improving yourself for later. In it. You already know that energy. It has been there in work, in love, in making, in a day that was simply true.</p>
+
+    <p>We call it clean passion. Not a mood. Not a hustle. Not a type of person. The aliveness that is already moving when you are in your life for real.</p>
+
+    <p>Most companies around this kind of thing want to fix you, recruit you, or hand you a new self. A course. A coach. A belief. A better you.</p>
+
+    <p>This is not that.</p>
+
+    <p>The Passion Company is a studio. It builds a tool so you can stay with that aliveness yourself. You look. You try a few things in your own week. You keep what helps you see. You drop what does not. Nobody becomes your teacher. Nobody installs a new you.</p>
+
+    <p>That is the art: a utility for something that was already fundamental. Not a promise. Not a program. A thing you can use.</p>
+
+    <div class="door">
+      <p class="name">iSELF</p>
+      <p>The tool is called iSELF. It is not the company. It is how you use what the company made. You enter once. It stays available.</p>
+      <p>You can read this and leave. That is a complete visit.</p>
+      <p>Or you can ask for iSELF.</p>
+
+      <form id="req" onsubmit="return sendReq(event)">
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <button type="submit">Request access to iSELF</button>
+      </form>
+      <p class="note" id="echo"></p>
+    </div>
+  </div>
+  <script>
+    function sendReq(e) {
+      e.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var echo = document.getElementById("echo");
+      if (!email) {
+        echo.textContent = "Email is enough.";
+        return false;
+      }
+      var body = encodeURIComponent((name ? name + "\n" : "") + email + "\n\nRequesting access to iSELF.");
+      window.location.href = "mailto:jeremy@thepassioncompany.org?subject=" +
+        encodeURIComponent("Request access to iSELF") + "&body=" + body;
+      echo.textContent = "Opening a message to the studio. You can send it, or not.";
+      return false;
+    }
+  </script>
+</body>
+</html>
